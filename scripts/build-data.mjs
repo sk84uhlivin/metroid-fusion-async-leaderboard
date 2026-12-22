@@ -75,6 +75,6 @@ for (const tab of tabs) {
 }
 
 await mkdir('src/data', { recursive: true });
-await writeFile('src/data/results.json', JSON.stringify({ weeks }));
+await writeFile('src/data/results.json', `${JSON.stringify({ weeks }, null, 2)}\n`);
 const entries = weeks.reduce((n, w) => n + w.boards.reduce((m, b) => m + b.entries.length, 0), 0);
 console.log(`${weeks.length} weeks, ${entries} entries`);
