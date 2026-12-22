@@ -1,0 +1,58 @@
+name: Fetch new results
+
+on:
+  schedule:
+    - cron: '0 23 * * *' # daily at 11:00 PM UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: fetch-results
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm run update
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data src/data
+          if git diff --cached --quiet; then
+            echo 'No new results.'
+            exit 0
+          fi
+
+          newest() { node -p 'JSON.parse(require("fs").readFileSync(0)).at(-1).week'; }
+          week=$(newest < data/tabs.json)
+          verb=Update
+          if [ "$week" -gt "$(git show HEAD:data/tabs.json | newest)" ]; then verb=Add; fi
+          branch="week-$week"
+          title="$verb week $week results"
+
+          open_prs=$(gh pr list --head "$branch" --base main --state open --json number --jq length)
+
+          # Leave an open pull request's branch alone unless its data is out of date.
+          if [ "$open_prs" = 0 ] || ! git fetch -q origin "$branch" || ! git diff --cached --quiet FETCH_HEAD -- data src/data; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git switch -c "$branch"
+            git commit -m "$title"
+            git push --force origin "$branch"
+          fi
+
+          if [ "$open_prs" = 0 ]; then
+            gh pr create --head "$branch" --base main --title "$title" \
+              --body 'Fetched from the Google Sheet. Merging this publishes the site.'
+          fi
