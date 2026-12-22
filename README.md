@@ -28,7 +28,7 @@ npm run preview  # serve dist/ locally
 
 ## Deploying to GitHub Pages
 
-[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds and publishes the site on every push to `main`, and can also be run by hand from the Actions tab. Before the first run, set **Settings → Pages → Source** to **GitHub Actions**.
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds and publishes the site on every push to `main`, and can also be run by hand from the Actions tab.
 
 The workflow does not fetch the sheet. To publish new results, run `npm run update`, then commit and push the changes.
 
