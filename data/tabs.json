@@ -1,0 +1,410 @@
+[
+  {
+    "week": 1,
+    "name": "Week 1 | 9/1-9/8",
+    "gid": "0",
+    "file": "week-01.csv"
+  },
+  {
+    "week": 2,
+    "name": "Week 2 | 9/8-9/15",
+    "gid": "756466108",
+    "file": "week-02.csv"
+  },
+  {
+    "week": 3,
+    "name": "Week 3 | 9/15-9/22",
+    "gid": "1712534967",
+    "file": "week-03.csv"
+  },
+  {
+    "week": 4,
+    "name": "Week 4 | 9/22-9/29",
+    "gid": "2147405337",
+    "file": "week-04.csv"
+  },
+  {
+    "week": 5,
+    "name": "Week 5 | 9/29-10/6",
+    "gid": "1608672416",
+    "file": "week-05.csv"
+  },
+  {
+    "week": 6,
+    "name": "Week 6 | 10/6-10/13",
+    "gid": "896939188",
+    "file": "week-06.csv"
+  },
+  {
+    "week": 7,
+    "name": "Week 7 | 10-13-10-20",
+    "gid": "1548861287",
+    "file": "week-07.csv"
+  },
+  {
+    "week": 8,
+    "name": "Week 8 | 10/10-10/27",
+    "gid": "1936610359",
+    "file": "week-08.csv"
+  },
+  {
+    "week": 9,
+    "name": "Week 9 | 10/27-11/3",
+    "gid": "985492904",
+    "file": "week-09.csv"
+  },
+  {
+    "week": 10,
+    "name": "Week 10 | 11/3-11/10",
+    "gid": "529482089",
+    "file": "week-10.csv"
+  },
+  {
+    "week": 11,
+    "name": "Week 11 | 11/10-11/17",
+    "gid": "1701801404",
+    "file": "week-11.csv"
+  },
+  {
+    "week": 12,
+    "name": "Week 12 | 11/17-11/24",
+    "gid": "884567038",
+    "file": "week-12.csv"
+  },
+  {
+    "week": 13,
+    "name": "Week 13 | 11/24-12/1",
+    "gid": "1780720030",
+    "file": "week-13.csv"
+  },
+  {
+    "week": 14,
+    "name": "Week 14 | 12/1-12/8",
+    "gid": "234206627",
+    "file": "week-14.csv"
+  },
+  {
+    "week": 15,
+    "name": "Week 15 | 12/08-12/15",
+    "gid": "166550115",
+    "file": "week-15.csv"
+  },
+  {
+    "week": 16,
+    "name": "Week 16 | 12/15-12/22",
+    "gid": "124245709",
+    "file": "week-16.csv"
+  },
+  {
+    "week": 17,
+    "name": "Week 17 | 12/22-12/29",
+    "gid": "596291622",
+    "file": "week-17.csv"
+  },
+  {
+    "week": 18,
+    "name": "Week 18 | 12/29-01/05",
+    "gid": "698309769",
+    "file": "week-18.csv"
+  },
+  {
+    "week": 19,
+    "name": "Week 19 | 01/05-01/12",
+    "gid": "1216860201",
+    "file": "week-19.csv"
+  },
+  {
+    "week": 20,
+    "name": "Week 20 | 01/05 - 01/19",
+    "gid": "407554177",
+    "file": "week-20.csv"
+  },
+  {
+    "week": 21,
+    "name": "Week 21 | 01/12-01/26",
+    "gid": "1728601500",
+    "file": "week-21.csv"
+  },
+  {
+    "week": 22,
+    "name": "Week 22 | 01/26 - 02/02",
+    "gid": "1597946790",
+    "file": "week-22.csv"
+  },
+  {
+    "week": 23,
+    "name": "Week 23 | 02/02-02/09",
+    "gid": "992753633",
+    "file": "week-23.csv"
+  },
+  {
+    "week": 24,
+    "name": "Week 24 | 02/09 - 02/16",
+    "gid": "1732919933",
+    "file": "week-24.csv"
+  },
+  {
+    "week": 25,
+    "name": "Week 25 | 02/16-02/23",
+    "gid": "1839593025",
+    "file": "week-25.csv"
+  },
+  {
+    "week": 26,
+    "name": "Week 26 | 02/23 - 03/02",
+    "gid": "168834881",
+    "file": "week-26.csv"
+  },
+  {
+    "week": 27,
+    "name": "Week 27 | 03/02-03/09",
+    "gid": "358233944",
+    "file": "week-27.csv"
+  },
+  {
+    "week": 28,
+    "name": "Week 28 | 03/09 - 03/16",
+    "gid": "1849007578",
+    "file": "week-28.csv"
+  },
+  {
+    "week": 29,
+    "name": "Week 29 | 03/16-03/23",
+    "gid": "153256042",
+    "file": "week-29.csv"
+  },
+  {
+    "week": 30,
+    "name": "Week 30 | 03/23 - 03/30",
+    "gid": "1436783407",
+    "file": "week-30.csv"
+  },
+  {
+    "week": 31,
+    "name": "Week 31 | 03/30-04/06",
+    "gid": "1911919664",
+    "file": "week-31.csv"
+  },
+  {
+    "week": 32,
+    "name": "Week 32 | 04/06 - 04/13",
+    "gid": "1411086238",
+    "file": "week-32.csv"
+  },
+  {
+    "week": 33,
+    "name": "Week 33 | 04/13-04/20",
+    "gid": "1137572723",
+    "file": "week-33.csv"
+  },
+  {
+    "week": 34,
+    "name": "Week 34 | 04/20 - 04/27",
+    "gid": "704326334",
+    "file": "week-34.csv"
+  },
+  {
+    "week": 35,
+    "name": "Week 35 | 04/27-05/04",
+    "gid": "289861718",
+    "file": "week-35.csv"
+  },
+  {
+    "week": 36,
+    "name": "Week 36 | 05/04 - 05/11",
+    "gid": "1356492299",
+    "file": "week-36.csv"
+  },
+  {
+    "week": 37,
+    "name": "Week 37 | 05/11-05/18",
+    "gid": "2085716440",
+    "file": "week-37.csv"
+  },
+  {
+    "week": 38,
+    "name": "Week 38 | 05/18 - 05/26",
+    "gid": "1729769994",
+    "file": "week-38.csv"
+  },
+  {
+    "week": 39,
+    "name": "Week 39 | 05/26-06/01",
+    "gid": "289894853",
+    "file": "week-39.csv"
+  },
+  {
+    "week": 40,
+    "name": "Week 40 | 06/01 - 06/08",
+    "gid": "309421028",
+    "file": "week-40.csv"
+  },
+  {
+    "week": 41,
+    "name": "Week 41 | 06/08-06/15",
+    "gid": "1571969487",
+    "file": "week-41.csv"
+  },
+  {
+    "week": 42,
+    "name": "Week 42 | 06/15 - 06/22",
+    "gid": "1901034783",
+    "file": "week-42.csv"
+  },
+  {
+    "week": 43,
+    "name": "Week 43 | 06/22-06/29",
+    "gid": "651181070",
+    "file": "week-43.csv"
+  },
+  {
+    "week": 44,
+    "name": "Week 44 | 06/29 - 07/06",
+    "gid": "1948436884",
+    "file": "week-44.csv"
+  },
+  {
+    "week": 45,
+    "name": "Week 45 | 07/06-07/13",
+    "gid": "1580386824",
+    "file": "week-45.csv"
+  },
+  {
+    "week": 46,
+    "name": "Week 46 | 07/13 - 07/20",
+    "gid": "606297947",
+    "file": "week-46.csv"
+  },
+  {
+    "week": 47,
+    "name": "Week 47 | 07/20-07/27",
+    "gid": "859367524",
+    "file": "week-47.csv"
+  },
+  {
+    "week": 48,
+    "name": "Week 48 | 07/27 - 08/03",
+    "gid": "1287828545",
+    "file": "week-48.csv"
+  },
+  {
+    "week": 49,
+    "name": "Week 49 | 08/03-08/10",
+    "gid": "733876876",
+    "file": "week-49.csv"
+  },
+  {
+    "week": 50,
+    "name": "Week 50 | 08/10 - 08/17",
+    "gid": "33752096",
+    "file": "week-50.csv"
+  },
+  {
+    "week": 51,
+    "name": "Week 51 | 08/17-08/24",
+    "gid": "679417008",
+    "file": "week-51.csv"
+  },
+  {
+    "week": 52,
+    "name": "Week 52 | 08/24 - 08/31",
+    "gid": "956509811",
+    "file": "week-52.csv"
+  },
+  {
+    "week": 53,
+    "name": "Week 53 | 08/31 - 09/07",
+    "gid": "1982106839",
+    "file": "week-53.csv"
+  },
+  {
+    "week": 54,
+    "name": "Week 54 | 09/07-09/14",
+    "gid": "1593073055",
+    "file": "week-54.csv"
+  },
+  {
+    "week": 55,
+    "name": "Week 55 | 09/14 - 09/21",
+    "gid": "1270228241",
+    "file": "week-55.csv"
+  },
+  {
+    "week": 56,
+    "name": "Week 56 | 09/21-09/28",
+    "gid": "1815274674",
+    "file": "week-56.csv"
+  },
+  {
+    "week": 57,
+    "name": "Week 57 | 09/28 - 10/05",
+    "gid": "1178863150",
+    "file": "week-57.csv"
+  },
+  {
+    "week": 58,
+    "name": "Week 58 | 10/05-10/12",
+    "gid": "142203246",
+    "file": "week-58.csv"
+  },
+  {
+    "week": 59,
+    "name": "Week 59 | 10/12 - 10/19",
+    "gid": "1662228205",
+    "file": "week-59.csv"
+  },
+  {
+    "week": 60,
+    "name": "Week 60 | 10/19-10/26",
+    "gid": "1007009606",
+    "file": "week-60.csv"
+  },
+  {
+    "week": 61,
+    "name": "Week 61 | 10/26 - 11/02",
+    "gid": "1531332759",
+    "file": "week-61.csv"
+  },
+  {
+    "week": 62,
+    "name": "Week 62 | 11/02-11/09",
+    "gid": "2065057628",
+    "file": "week-62.csv"
+  },
+  {
+    "week": 63,
+    "name": "Week 63 | 11/09 - 11/16",
+    "gid": "167084306",
+    "file": "week-63.csv"
+  },
+  {
+    "week": 64,
+    "name": "Week 64 | 11/16-11/23",
+    "gid": "1611706539",
+    "file": "week-64.csv"
+  },
+  {
+    "week": 65,
+    "name": "Week 65 | 11/23 - 11/30",
+    "gid": "1456674163",
+    "file": "week-65.csv"
+  },
+  {
+    "week": 66,
+    "name": "Week 66 | 11/30-12/07",
+    "gid": "1416316419",
+    "file": "week-66.csv"
+  },
+  {
+    "week": 67,
+    "name": "Week 67 | 12/07 - 12/14",
+    "gid": "24613602",
+    "file": "week-67.csv"
+  },
+  {
+    "week": 68,
+    "name": "Week 68 | 12/14-12/21",
+    "gid": "1817564828",
+    "file": "week-68.csv"
+  }
+]

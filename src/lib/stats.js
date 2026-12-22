@@ -1,0 +1,128 @@
+import { weeks, playerByKey } from './data.js';
+
+const boards = weeks.flatMap((w) =>
+  w.boards.map((b) => ({ week: w.week, map: w.map, tier: b.tier, division: b.division, entries: b.entries })),
+);
+
+export const maps = [...new Set(weeks.map((w) => w.map))];
+
+const forTier = (tier) => boards.filter((b) => tier === 'combined' || b.tier === tier);
+const tiersOf = (tier) => (tier === 'combined' ? ['beginner', 'advanced'] : [tier]);
+const keyOf = (e) => e.player.toLowerCase();
+const nameOf = (key) => playerByKey.get(key)?.name ?? key;
+
+export function participation(tier) {
+  const bs = forTier(tier);
+  const series = weeks.map((w) => ({
+    week: w.week,
+    map: w.map,
+    count: new Set(bs.filter((b) => b.week === w.week).flatMap((b) => b.entries.map(keyOf))).size,
+  }));
+  const active = series.filter((s) => s.count > 0);
+  const avg = (list) => (list.length ? list.reduce((a, s) => a + s.count, 0) / list.length : 0);
+  const recent = active.slice(-8);
+  const before = active.slice(-16, -8);
+  return {
+    series,
+    unique: new Set(bs.flatMap((b) => b.entries.map(keyOf))).size,
+    average: avg(active),
+    peak: active.reduce((best, s) => (s.count > best.count ? s : best), { count: 0 }),
+    recentAverage: avg(recent),
+    previousAverage: before.length ? avg(before) : null,
+  };
+}
+
+function bestBy(entries, metric) {
+  let best = null;
+  for (const e of entries) if (e[metric] != null && (!best || e[metric] < best[metric])) best = e;
+  return best;
+}
+
+const flat = (bs) =>
+  bs.flatMap((b) => b.entries.map((e) => ({ ...e, week: b.week, map: b.map, tier: b.tier })));
+
+export function recordsTable(tier) {
+  return maps.flatMap((map) =>
+    tiersOf(tier).flatMap((t) => {
+      const entries = flat(boards.filter((b) => b.map === map && b.tier === t));
+      if (!entries.length) return [];
+      return [{ map, tier: t, rta: bestBy(entries, 'rta'), igt: bestBy(entries, 'igt') }];
+    }),
+  );
+}
+
+// One row per player: their best time on the chosen map.
+export function topTimes(tier, map, metric, n = 10) {
+  const best = new Map();
+  for (const e of flat(forTier(tier).filter((b) => b.map === map))) {
+    if (e[metric] == null) continue;
+    const k = keyOf(e);
+    if (!best.has(k) || e[metric] < best.get(k)[metric]) best.set(k, e);
+  }
+  return [...best.values()].sort((a, b) => a[metric] - b[metric]).slice(0, n);
+}
+
+export function closestFinishes(tier, n = 10) {
+  return forTier(tier)
+    .filter((b) => b.entries.length >= 2 && b.entries[0].rta != null && b.entries[1].rta != null)
+    .map((b) => ({
+      week: b.week,
+      map: b.map,
+      tier: b.tier,
+      first: b.entries[0],
+      second: b.entries[1],
+      gap: Math.abs(b.entries[1].rta - b.entries[0].rta),
+    }))
+    .sort((a, b) => a.gap - b.gap || b.week - a.week)
+    .slice(0, n);
+}
+
+export function fastestAverages(tier, n = 10, minFinishers = 3) {
+  return forTier(tier)
+    .map((b) => {
+      const times = b.entries.map((e) => e.rta).filter((t) => t != null);
+      return {
+        week: b.week,
+        map: b.map,
+        tier: b.tier,
+        finishers: times.length,
+        average: times.reduce((a, t) => a + t, 0) / (times.length || 1),
+      };
+    })
+    .filter((r) => r.finishers >= minFinishers)
+    .sort((a, b) => a.average - b.average)
+    .slice(0, n);
+}
+
+function longestRun(weekNumbers) {
+  const sorted = [...new Set(weekNumbers)].sort((a, b) => a - b);
+  let best = { length: 0, start: 0, end: 0 };
+  let run = { length: 0, start: 0, end: 0 };
+  for (const w of sorted) {
+    run = run.length && w === run.end + 1 ? { ...run, length: run.length + 1, end: w } : { length: 1, start: w, end: w };
+    if (run.length > best.length) best = run;
+  }
+  return best;
+}
+
+export function streaks(tier, n = 5) {
+  const raced = new Map();
+  const won = new Map();
+  for (const b of forTier(tier)) {
+    for (const e of b.entries) {
+      const k = keyOf(e);
+      if (!raced.has(k)) raced.set(k, []);
+      raced.get(k).push(b.week);
+      if (e.rank === 1) {
+        if (!won.has(k)) won.set(k, []);
+        won.get(k).push(b.week);
+      }
+    }
+  }
+  const rank = (map) =>
+    [...map]
+      .map(([key, w]) => ({ key, name: nameOf(key), ...longestRun(w) }))
+      .sort((a, b) => b.length - a.length || b.end - a.end)
+      .slice(0, n);
+  return { participation: rank(raced), wins: rank(won) };
+}
