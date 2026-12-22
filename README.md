@@ -30,7 +30,13 @@ npm run preview  # serve dist/ locally
 
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds and publishes the site on every push to `main`, and can also be run by hand from the Actions tab.
 
-The workflow does not fetch the sheet. To publish new results, run `npm run update`, then commit and push the changes.
+## Fetching new results automatically
+
+[`.github/workflows/fetch.yml`](.github/workflows/fetch.yml) runs daily at 11:00 PM UTC, and can also be run by hand from the Actions tab. If the sheet has changed, it commits the new data to a `week-N` branch (N is the newest week) and opens a pull request into `main`. Merging the pull request publishes the site.
+
+- Until the pull request is merged, later runs rebuild the branch from `main` when the data changes, replacing any commits added to the branch by hand.
+- If a newer week appears first, its pull request includes the older one's results, so the older pull request can be closed.
+- GitHub disables schedules in public repos after 60 days without repo activity; re-enable it from the Actions tab.
 
 ## Updating the data
 
