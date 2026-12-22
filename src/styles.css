@@ -37,6 +37,8 @@ h3 { margin: 0; font-size: 1.1rem; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   padding: 14px 24px;
   background: rgba(11, 14, 23, 0.8);
   backdrop-filter: blur(10px);

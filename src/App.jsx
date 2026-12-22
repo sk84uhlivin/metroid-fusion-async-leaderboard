@@ -31,7 +31,7 @@ export default function App() {
     <>
       <header className="topbar">
         <a className="brand" href="#/week">
-          <span className="brand-mark">▲</span> Async Leaderboard
+          <span className="brand-mark">▲</span> Metroid Fusion Async Leaderboard
         </a>
         <nav>
           <a href={`#/week/${latestWeek.week}`} className={page === 'week' ? 'active' : ''}>

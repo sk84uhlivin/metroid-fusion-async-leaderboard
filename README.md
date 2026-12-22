@@ -1,4 +1,4 @@
-# Async Leaderboard
+# Metroid Fusion Async Leaderboard
 
 A static leaderboard site for our weekly asynchronous races. It reads the results from the public Google Sheet and turns them into weekly standings, player profiles and all-time stats.
 
