@@ -32,31 +32,50 @@ function ParticipationChart({ series }) {
   const max = Math.max(...series.map((s) => s.count), 1);
   const bw = (W - pad.l - pad.r) / series.length;
   const h = (c) => (c / max) * (H - pad.t - pad.b);
+  // Custom tooltip: the browser's native <title> tooltip has a fixed delay.
+  const [hover, setHover] = useState(null);
+  const tip = series[hover];
+  const tipX = ((pad.l + (hover + 0.5) * bw) / W) * 100;
 
   return (
-    <svg className="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Players per week">
-      {[0, Math.round(max / 2), max].map((t) => (
-        <g key={t}>
-          <line x1={pad.l} x2={W - pad.r} y1={H - pad.b - h(t)} y2={H - pad.b - h(t)} className="grid" />
-          <text x={pad.l - 6} y={H - pad.b - h(t) + 4} textAnchor="end">{t}</text>
-        </g>
-      ))}
-      {series.map((s, i) => (
-        <rect
-          key={s.week}
-          className="bar"
-          x={pad.l + i * bw + 1}
-          y={H - pad.b - h(s.count)}
-          width={Math.max(bw - 2, 1)}
-          height={h(s.count)}
-          rx={2}
+    <div className="chart-wrap" onPointerLeave={() => setHover(null)}>
+      <svg className="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Players per week">
+        {[0, Math.round(max / 2), max].map((t) => (
+          <g key={t}>
+            <line x1={pad.l} x2={W - pad.r} y1={H - pad.b - h(t)} y2={H - pad.b - h(t)} className="grid" />
+            <text x={pad.l - 6} y={H - pad.b - h(t) + 4} textAnchor="end">{t}</text>
+          </g>
+        ))}
+        {series.map((s, i) => (
+          <g key={s.week} className="bar-col" onPointerEnter={() => setHover(i)}>
+            <rect x={pad.l + i * bw} y={pad.t} width={bw} height={H - pad.t - pad.b} fill="transparent" />
+            <rect
+              className="bar"
+              x={pad.l + i * bw + 1}
+              y={H - pad.b - h(s.count)}
+              width={Math.max(bw - 2, 1)}
+              height={h(s.count)}
+              rx={2}
+            />
+          </g>
+        ))}
+        <text x={pad.l} y={H - 6}>Week {series[0].week}</text>
+        <text x={W - pad.r} y={H - 6} textAnchor="end">Week {series[series.length - 1].week}</text>
+      </svg>
+      {tip && (
+        <div
+          className="chart-tip"
+          style={{
+            left: `${tipX}%`,
+            top: `${((H - pad.b - h(tip.count)) / H) * 100}%`,
+            // Shift in proportion to position so the tip never overflows either edge.
+            transform: `translate(-${tipX}%, calc(-100% - 6px))`,
+          }}
         >
-          <title>{`Week ${s.week} · ${s.map}: ${s.count} players`}</title>
-        </rect>
-      ))}
-      <text x={pad.l} y={H - 6}>Week {series[0].week}</text>
-      <text x={W - pad.r} y={H - 6} textAnchor="end">Week {series[series.length - 1].week}</text>
-    </svg>
+          {`Week ${tip.week} · ${tip.map}: ${tip.count} players`}
+        </div>
+      )}
+    </div>
   );
 }
 
