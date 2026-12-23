@@ -134,7 +134,7 @@ table.rows { width: 100%; border-collapse: collapse; font-variant-numeric: tabul
 .up { color: var(--accent-2); font-size: 0.8em; }
 .down { color: #ff7a7a; font-size: 0.8em; }
 .bar { fill: var(--accent); }
-.bar-col:hover .bar { fill: var(--accent-2); }
+.bar-col:hover .bar, .bar-col:focus-visible .bar { fill: var(--accent-2); }
 .chart-wrap { position: relative; }
 .chart-tip {
   position: absolute;

@@ -39,7 +39,7 @@ function ParticipationChart({ series }) {
 
   return (
     <div className="chart-wrap" onPointerLeave={() => setHover(null)}>
-      <svg className="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Players per week">
+      <svg className="chart" viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Players per week">
         {[0, Math.round(max / 2), max].map((t) => (
           <g key={t}>
             <line x1={pad.l} x2={W - pad.r} y1={H - pad.b - h(t)} y2={H - pad.b - h(t)} className="grid" />
@@ -47,7 +47,15 @@ function ParticipationChart({ series }) {
           </g>
         ))}
         {series.map((s, i) => (
-          <g key={s.week} className="bar-col" onPointerEnter={() => setHover(i)}>
+          <a
+            key={s.week}
+            className="bar-col"
+            href={`#/week/${s.week}`}
+            aria-label={`Week ${s.week} · ${s.map}: ${s.count} players`}
+            onPointerEnter={() => setHover(i)}
+            onFocus={() => setHover(i)}
+            onBlur={() => setHover(null)}
+          >
             <rect x={pad.l + i * bw} y={pad.t} width={bw} height={H - pad.t - pad.b} fill="transparent" />
             <rect
               className="bar"
@@ -57,7 +65,7 @@ function ParticipationChart({ series }) {
               height={h(s.count)}
               rx={2}
             />
-          </g>
+          </a>
         ))}
         <text x={pad.l} y={H - 6}>Week {series[0].week}</text>
         <text x={W - pad.r} y={H - 6} textAnchor="end">Week {series[series.length - 1].week}</text>
