@@ -4,6 +4,7 @@ import WeekPage from './components/WeekPage.jsx';
 import PlayersPage from './components/PlayersPage.jsx';
 import PlayerPage from './components/PlayerPage.jsx';
 import DataPage from './components/DataPage.jsx';
+import fusionLogo from './assets/fusionlogo-header.png';
 
 function parseHash() {
   const [page, arg] = location.hash.replace(/^#\/?/, '').split('/');
@@ -31,7 +32,7 @@ export default function App() {
     <>
       <header className="topbar">
         <a className="brand" href="#/week">
-          <span className="brand-mark">▲</span> Metroid Fusion Async Leaderboard
+          <img className="brand-mark" src={fusionLogo} alt="Metroid Fusion" width="106" height="56" /> Async Leaderboard
         </a>
         <nav>
           <a href={`#/week/${latestWeek.week}`} className={page === 'week' ? 'active' : ''}>
