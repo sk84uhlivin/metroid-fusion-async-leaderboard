@@ -1,4 +1,4 @@
-import { weeks, playerByKey } from './data.js';
+import { weeks, latestWeek, playerByKey } from './data.js';
 
 const boards = weeks.flatMap((w) =>
   w.boards.map((b) => ({ week: w.week, map: w.map, tier: b.tier, division: b.division, entries: b.entries })),
@@ -128,6 +128,47 @@ export function headToHead(tier, aKey, bKey) {
     averageGap: timed.length ? timed.reduce((sum, m) => sum + m.gap, 0) / timed.length : null,
     closest: timed.reduce((best, m) => (!best || Math.abs(m.gap) < Math.abs(best.gap) ? m : best), null),
   };
+}
+
+export const RANKING_WEEKS = 16;
+export const RANKING_MIN_RACES = 3;
+
+// A race scores the share of opponents beaten. Two phantom 50% races are added
+// to each average so that a short hot streak can't top the table.
+function ratePlayers(tier, lastWeek) {
+  const players = new Map();
+  for (const b of forTier(tier)) {
+    const size = b.entries.length;
+    if (size < 2 || b.week > lastWeek || b.week <= lastWeek - RANKING_WEEKS) continue;
+    b.entries.forEach((e, i) => {
+      const key = keyOf(e);
+      const p = players.get(key) ?? { key, races: 0, score: 0, rankSum: 0 };
+      p.races += 1;
+      p.score += (size - 1 - i) / (size - 1);
+      p.rankSum += e.rank;
+      players.set(key, p);
+    });
+  }
+  return [...players.values()]
+    .filter((p) => p.races >= RANKING_MIN_RACES)
+    .map((p) => ({
+      key: p.key,
+      name: nameOf(p.key),
+      races: p.races,
+      avgRank: p.rankSum / p.races,
+      rating: (100 * (p.score + 1)) / (p.races + 2),
+    }))
+    .sort((a, b) => b.rating - a.rating || b.races - a.races || a.name.localeCompare(b.name));
+}
+
+// `change` is places gained since the previous week, or null if unranked then.
+export function powerRankings(tier) {
+  const previous = new Map(ratePlayers(tier, latestWeek.week - 1).map((p, i) => [p.key, i + 1]));
+  return ratePlayers(tier, latestWeek.week).map((p, i) => ({
+    ...p,
+    position: i + 1,
+    change: previous.has(p.key) ? previous.get(p.key) - (i + 1) : null,
+  }));
 }
 
 function longestRun(weekNumbers) {

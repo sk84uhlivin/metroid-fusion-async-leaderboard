@@ -47,7 +47,7 @@ export default function App() {
         </nav>
       </header>
       <main>
-        {page === 'players' && <PlayersPage />}
+        {page === 'players' && <PlayersPage view={arg} />}
         {page === 'data' && <DataPage />}
         {page === 'player' && (player ? <PlayerPage player={player} /> : <p className="empty">Player not found.</p>)}
         {!['players', 'player', 'data'].includes(page) && (

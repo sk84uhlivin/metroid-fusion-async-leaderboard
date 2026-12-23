@@ -1,6 +1,13 @@
 import { useMemo, useState } from 'react';
-import { TIERS, playersByTier } from '../lib/data.js';
+import { TIERS, latestWeek, playersByTier } from '../lib/data.js';
+import { RANKING_WEEKS } from '../lib/stats.js';
 import { Avatar, PlayerLink, TierTabs } from './common.jsx';
+import PowerRankings from './PowerRankings.jsx';
+
+const VIEWS = [
+  { id: 'all', label: 'All time' },
+  { id: 'rankings', label: 'Power rankings' },
+];
 
 const COLUMNS = [
   { key: 'name', label: 'Player', dir: 1 },
@@ -11,7 +18,8 @@ const COLUMNS = [
   { key: 'lastWeek', label: 'Last week', dir: -1, num: true },
 ];
 
-export default function PlayersPage() {
+export default function PlayersPage({ view }) {
+  const rankings = view === 'rankings';
   const [sort, setSort] = useState({ key: 'wins', dir: -1 });
   const [query, setQuery] = useState('');
   const [tier, setTier] = useState('combined');
@@ -35,7 +43,9 @@ export default function PlayersPage() {
     <>
       <div className="week-head">
         <div>
-          <div className="eyebrow">All time</div>
+          <div className="eyebrow">
+            {rankings ? `Weeks ${Math.max(1, latestWeek.week - RANKING_WEEKS + 1)}–${latestWeek.week}` : 'All time'}
+          </div>
           <h1>Players</h1>
         </div>
         <input
@@ -46,39 +56,52 @@ export default function PlayersPage() {
           onChange={(e) => setQuery(e.target.value)}
         />
       </div>
-      <TierTabs tiers={TIERS} value={tier} onChange={setTier} />
-      <div className="card players-card" role="region" aria-label="Players table" tabIndex={0}>
-        <table className="rows players">
-          <thead>
-            <tr>
-              {COLUMNS.map((c) => (
-                <th key={c.key} className={`sortable${c.num ? ' num' : ''}`} onClick={() => toggle(c)}>
-                  {c.label}
-                  {sort.key === c.key && (sort.dir === 1 ? ' ▲' : ' ▼')}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((p) => (
-              <tr key={p.key}>
-                <td>
-                  <span className="who">
-                    <Avatar name={p.name} size={28} />
-                    <PlayerLink player={p.name} />
-                  </span>
-                </td>
-                <td className="num">{p.weeksRaced}</td>
-                <td className="num">{p.wins}</td>
-                <td className="num">{p.podiums}</td>
-                <td className="num">{p.avgRank.toFixed(1)}</td>
-                <td className="num">{p.lastWeek}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {rows.length === 0 && <p className="empty">No players match.</p>}
+      <div className="tab-row">
+        <TierTabs
+          tiers={VIEWS}
+          value={rankings ? 'rankings' : 'all'}
+          onChange={(id) => {
+            location.hash = id === 'rankings' ? '#/players/rankings' : '#/players';
+          }}
+        />
+        <TierTabs tiers={TIERS} value={tier} onChange={setTier} />
       </div>
+      {rankings ? (
+        <PowerRankings tier={tier} query={query.trim().toLowerCase()} />
+      ) : (
+        <div className="card players-card" role="region" aria-label="Players table" tabIndex={0}>
+          <table className="rows players">
+            <thead>
+              <tr>
+                {COLUMNS.map((c) => (
+                  <th key={c.key} className={`sortable${c.num ? ' num' : ''}`} onClick={() => toggle(c)}>
+                    {c.label}
+                    {sort.key === c.key && (sort.dir === 1 ? ' ▲' : ' ▼')}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((p) => (
+                <tr key={p.key}>
+                  <td>
+                    <span className="who">
+                      <Avatar name={p.name} size={28} />
+                      <PlayerLink player={p.name} />
+                    </span>
+                  </td>
+                  <td className="num">{p.weeksRaced}</td>
+                  <td className="num">{p.wins}</td>
+                  <td className="num">{p.podiums}</td>
+                  <td className="num">{p.avgRank.toFixed(1)}</td>
+                  <td className="num">{p.lastWeek}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {rows.length === 0 && <p className="empty">No players match.</p>}
+        </div>
+      )}
     </>
   );
 }
