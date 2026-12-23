@@ -47,7 +47,7 @@ export default function PlayersPage() {
         />
       </div>
       <TierTabs tiers={TIERS} value={tier} onChange={setTier} />
-      <div className="card">
+      <div className="card players-card" role="region" aria-label="Players table" tabIndex={0}>
         <table className="rows players">
           <thead>
             <tr>

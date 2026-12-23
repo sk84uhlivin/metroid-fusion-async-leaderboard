@@ -61,6 +61,8 @@ main { max-width: 1200px; margin: 0 auto; padding: 28px 20px 60px; }
   margin-bottom: 20px;
 }
 
+.players-card { overflow-x: auto; }
+
 .week-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
 .eyebrow { color: var(--accent-2); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
 .week-nav { display: flex; gap: 8px; align-items: center; }
