@@ -6,6 +6,7 @@ A static leaderboard site for our weekly asynchronous races. It reads the result
 
 - **Weekly**: podium and standings for each division (Beginner / Advanced) of a week, with RTA, IGT, the gap to first place, and links to each run's proof.
 - **Players**: all-time table (weeks raced, wins, podiums, average rank) with Combined / Beginner / Advanced tabs, search and sorting. Click a player for their profile: placement chart, full history and personal bests.
+  - **Power rankings** view: current form per tier over the last 16 weeks. Each race scores the share of opponents beaten (0–100); the rating is the average, with two extra scores of 50 mixed in. Players need 3 races to rank, one-finisher races don't count, and arrows show movement since the previous week.
 - **Data**: participation trends, head-to-head records between any two players, fastest times per map, all-time top 10, closest finishes, fastest average RTA, and participation / win streaks.
 
 ## Getting started
@@ -71,9 +72,9 @@ data/                  CSV exports, tabs.json (tab names and gids), links.json (
 scripts/fetch-data.mjs Downloads the sheet
 scripts/build-data.mjs Builds src/data/results.json
 src/lib/data.js        Loads the results, builds player stats
-src/lib/stats.js       Calculations for the Data page
+src/lib/stats.js       Calculations for the Data page and power rankings
 src/components/        Weekly, Players, Player and Data pages
 src/assets/            Images used by the site
 ```
 
-Built with Vite and React. Navigation uses URL hashes (`#/week/68`, `#/players`, `#/player/name`, `#/data`), so no server-side routing is needed.
+Built with Vite and React. Navigation uses URL hashes (`#/week/68`, `#/players`, `#/players/rankings`, `#/player/name`, `#/data`), so no server-side routing is needed.
