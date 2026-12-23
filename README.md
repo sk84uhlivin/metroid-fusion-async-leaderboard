@@ -73,6 +73,7 @@ scripts/build-data.mjs Builds src/data/results.json
 src/lib/data.js        Loads the results, builds player stats
 src/lib/stats.js       Calculations for the Data page
 src/components/        Weekly, Players, Player and Data pages
+src/assets/            Images imported by the site (header logo)
 ```
 
 Built with Vite and React. Navigation uses URL hashes (`#/week/68`, `#/players`, `#/player/name`, `#/data`), so no server-side routing is needed.
