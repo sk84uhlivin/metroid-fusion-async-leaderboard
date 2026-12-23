@@ -131,6 +131,15 @@ table.rows { width: 100%; border-collapse: collapse; font-variant-numeric: tabul
 .mini-stats { display: flex; gap: 32px; flex-wrap: wrap; margin-bottom: 12px; }
 .stat-value.small { font-size: 1.4rem; }
 .strong { font-weight: 700; }
+.h2h-controls { align-items: center; flex-wrap: wrap; }
+.h2h-controls select { min-width: 0; max-width: 100%; }
+.h2h-score { display: flex; justify-content: center; align-items: center; gap: 24px; margin: 8px 0 16px; }
+.h2h-side { flex: 1; max-width: 200px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font-weight: 700; }
+.h2h-side .player-link { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.h2h-side.leader .stat-value { color: var(--gold); }
+.table-scroll { overflow-x: auto; }
+.more { margin-top: 10px; background: none; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font: inherit; padding: 6px 16px; cursor: pointer; }
+.more:hover { color: var(--text); border-color: var(--accent); }
 .up { color: var(--accent-2); font-size: 0.8em; }
 .down { color: #ff7a7a; font-size: 0.8em; }
 .bar { fill: var(--accent); }

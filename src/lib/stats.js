@@ -94,6 +94,42 @@ export function fastestAverages(tier, n = 10, minFinishers = 3) {
     .slice(0, n);
 }
 
+// Everyone who has shared a board with the player, most frequent first.
+export function opponents(tier, key) {
+  const counts = new Map();
+  for (const b of forTier(tier)) {
+    if (!b.entries.some((e) => keyOf(e) === key)) continue;
+    for (const e of b.entries) {
+      const k = keyOf(e);
+      if (k !== key) counts.set(k, (counts.get(k) ?? 0) + 1);
+    }
+  }
+  return [...counts]
+    .map(([k, meetings]) => ({ key: k, name: nameOf(k), meetings }))
+    .sort((a, b) => b.meetings - a.meetings || a.name.localeCompare(b.name));
+}
+
+// Gaps are B's RTA minus A's, so positive means A was faster.
+export function headToHead(tier, aKey, bKey) {
+  const meetings = forTier(tier)
+    .flatMap((board) => {
+      const a = board.entries.find((e) => keyOf(e) === aKey);
+      const b = board.entries.find((e) => keyOf(e) === bKey);
+      if (!a || !b) return [];
+      const gap = a.rta != null && b.rta != null ? b.rta - a.rta : null;
+      return [{ week: board.week, map: board.map, tier: board.tier, a, b, gap }];
+    })
+    .sort((x, y) => y.week - x.week);
+  const timed = meetings.filter((m) => m.gap != null);
+  return {
+    meetings,
+    aWins: meetings.filter((m) => m.a.rank < m.b.rank).length,
+    bWins: meetings.filter((m) => m.b.rank < m.a.rank).length,
+    averageGap: timed.length ? timed.reduce((sum, m) => sum + m.gap, 0) / timed.length : null,
+    closest: timed.reduce((best, m) => (!best || Math.abs(m.gap) < Math.abs(best.gap) ? m : best), null),
+  };
+}
+
 function longestRun(weekNumbers) {
   const sorted = [...new Set(weekNumbers)].sort((a, b) => a - b);
   let best = { length: 0, start: 0, end: 0 };

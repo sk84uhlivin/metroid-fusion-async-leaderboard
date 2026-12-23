@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { TIERS, latestWeek, formatTime } from '../lib/data.js';
+import { TIERS, latestWeek, playersByTier, formatTime } from '../lib/data.js';
 import {
   maps,
   participation,
@@ -8,8 +8,10 @@ import {
   closestFinishes,
   fastestAverages,
   streaks,
+  opponents,
+  headToHead,
 } from '../lib/stats.js';
-import { PlayerLink, ProofBadge, TierTabs } from './common.jsx';
+import { Avatar, PlayerLink, ProofBadge, TierTabs } from './common.jsx';
 
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 const weekLink = (w) => <a href={`#/week/${w}`}>Week {w}</a>;
@@ -117,6 +119,126 @@ function ParticipationPanel({ tier }) {
         ))}
       </div>
       <ParticipationChart series={p.series} />
+    </Panel>
+  );
+}
+
+const RECENT_MEETINGS = 8;
+
+function HeadToHeadPanel({ tier }) {
+  const [pickedA, setA] = useState(null);
+  const [pickedB, setB] = useState(null);
+  const [showAll, setShowAll] = useState(false);
+
+  const players = useMemo(
+    () => [...playersByTier[tier]].sort((x, y) => x.name.localeCompare(y.name)),
+    [tier],
+  );
+  // Falls back when the picked player has no results in this tier.
+  const a =
+    players.find((p) => p.key === pickedA) ??
+    players.reduce((top, p) => (p.weeksRaced > top.weeksRaced ? p : top), players[0]);
+  const rivals = useMemo(() => opponents(tier, a.key), [tier, a.key]);
+  const b = rivals.find((r) => r.key === pickedB) ?? rivals[0];
+  const h = useMemo(() => headToHead(tier, a.key, b?.key), [tier, a.key, b?.key]);
+
+  const pickA = (key) => {
+    setA(key);
+    setB(key === b?.key ? a.key : b?.key);
+  };
+
+  const side = (player, wins, losses) => (
+    <div className={`h2h-side${wins > losses ? ' leader' : ''}`}>
+      <Avatar name={player.name} size={48} />
+      <PlayerLink player={player.name} />
+      <div className="stat-value">{wins}</div>
+    </div>
+  );
+  const time = (entry, other) => (
+    <td className={`num${entry.rank < other.rank ? ' strong' : ' muted'}`}>{formatTime(entry.rta)}</td>
+  );
+  const leaderName = (gap) => (gap > 0 ? a.name : b.name);
+
+  return (
+    <Panel title="Head-to-head" note="Races where both players finished on the same board." wide>
+      <div className="controls h2h-controls">
+        <select aria-label="First player" value={a.key} onChange={(e) => pickA(e.target.value)}>
+          {players.map((p) => (
+            <option key={p.key} value={p.key}>{p.name}</option>
+          ))}
+        </select>
+        <span className="muted">vs</span>
+        <select
+          aria-label="Second player"
+          value={b?.key ?? ''}
+          disabled={!b}
+          onChange={(e) => setB(e.target.value)}
+        >
+          {rivals.map((r) => (
+            <option key={r.key} value={r.key}>{`${r.name} (${r.meetings})`}</option>
+          ))}
+        </select>
+      </div>
+      {!b ? (
+        <p className="empty">{a.name} hasn't shared a board with anyone yet.</p>
+      ) : (
+        <>
+          <div className="h2h-score">
+            {side(a, h.aWins, h.bWins)}
+            <span className="muted">–</span>
+            {side(b, h.bWins, h.aWins)}
+          </div>
+          <div className="mini-stats">
+            <div>
+              <div className="stat-value small">{h.meetings.length}</div>
+              <div className="muted">Meetings</div>
+            </div>
+            {h.closest && (
+              <>
+                <div>
+                  <div className="stat-value small">{gapText(Math.round(Math.abs(h.averageGap)))}</div>
+                  <div className="muted">
+                    {Math.round(h.averageGap) ? `Average edge to ${leaderName(h.averageGap)}` : 'Average gap'}
+                  </div>
+                </div>
+                <div>
+                  <div className="stat-value small">{gapText(Math.abs(h.closest.gap))}</div>
+                  <div className="muted">Closest race ({weekLink(h.closest.week)})</div>
+                </div>
+              </>
+            )}
+          </div>
+          <div className="table-scroll" role="region" aria-label="Head-to-head races" tabIndex={0}>
+            <table className="rows">
+              <thead>
+                <tr>
+                  <th>Week</th>
+                  <th>Race</th>
+                  <th className="num">{a.name}</th>
+                  <th className="num">{b.name}</th>
+                  <th className="num">Margin</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(showAll ? h.meetings : h.meetings.slice(0, RECENT_MEETINGS)).map((m) => (
+                  <tr key={`${m.week}-${m.tier}`}>
+                    <td>{weekLink(m.week)}</td>
+                    <td>{m.map} · {cap(m.tier)}</td>
+                    {time(m.a, m.b)}
+                    {time(m.b, m.a)}
+                    <td className="num">{m.gap == null ? '—' : gapText(Math.abs(m.gap))}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {h.meetings.length > RECENT_MEETINGS && (
+            <button className="more" onClick={() => setShowAll(!showAll)}>
+              {showAll ? 'Show fewer' : `Show all ${h.meetings.length} races`}
+            </button>
+          )}
+        </>
+      )}
     </Panel>
   );
 }
@@ -281,6 +403,7 @@ export default function DataPage() {
       <TierTabs tiers={TIERS} value={tier} onChange={setTier} />
       <div className="data-grid">
         <ParticipationPanel tier={tier} />
+        <HeadToHeadPanel tier={tier} />
         <RecordsPanel tier={tier} />
         <TopTimesPanel tier={tier} />
         <ClosestPanel tier={tier} />
