@@ -6,7 +6,7 @@ A static leaderboard site for our weekly asynchronous races. It reads the result
 
 - **Weekly**: podium and standings for each division (Beginner / Advanced) of a week, with RTA, IGT, the gap to first place, and links to each run's proof.
 - **Players**: all-time table (weeks raced, wins, podiums, average rank) with Combined / Beginner / Advanced tabs, search and sorting. Click a player for their profile: placement chart, full history and personal bests.
-- **Data**: participation trends, fastest times per map, all-time top 10, closest finishes, fastest average RTA, and participation / win streaks.
+- **Data**: participation trends, head-to-head records between any two players, fastest times per map, all-time top 10, closest finishes, fastest average RTA, and participation / win streaks.
 
 ## Getting started
 
