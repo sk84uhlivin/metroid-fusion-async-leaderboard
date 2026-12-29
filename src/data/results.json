@@ -6339,6 +6339,109 @@
           "tier": "advanced"
         }
       ]
+    },
+    {
+      "week": 69,
+      "label": "12/21 - 12/28",
+      "map": "Random Start",
+      "boards": [
+        {
+          "division": "Beginner",
+          "racers": 5,
+          "finishes": 4,
+          "entries": [
+            {
+              "rank": 1,
+              "player": "Miepee",
+              "rta": 3260,
+              "igt": 2133,
+              "proof": "IMAGE",
+              "proofUrl": "https://discord.com/channels/119665192110915584/1584642402499563742/1584689859551961238"
+            },
+            {
+              "rank": 2,
+              "player": "YoungSkywalker",
+              "rta": 4115,
+              "igt": 2391,
+              "proof": "VIDEO",
+              "proofUrl": "https://youtu.be/55zshJA2r3M"
+            },
+            {
+              "rank": 3,
+              "player": "sk84uhlivin",
+              "rta": 4380,
+              "igt": 2319,
+              "proof": "VIDEO",
+              "proofUrl": "https://youtu.be/pMJTjsuWQNE"
+            },
+            {
+              "rank": 4,
+              "player": "Jeff | KRAY :",
+              "rta": 4652,
+              "igt": 2714,
+              "proof": "IMAGE",
+              "proofUrl": "https://discord.com/channels/119665192110915584/1584642402499563742/1584763838904012870"
+            }
+          ],
+          "tier": "beginner"
+        },
+        {
+          "division": "Advanced",
+          "racers": 7,
+          "finishes": 6,
+          "entries": [
+            {
+              "rank": 1,
+              "player": "Big Ohm",
+              "rta": 3683,
+              "igt": 2737,
+              "proof": "VIDEO",
+              "proofUrl": "https://youtu.be/C_sZ7A-9jB0"
+            },
+            {
+              "rank": 2,
+              "player": "Miepee",
+              "rta": 3824,
+              "igt": 2848,
+              "proof": "IMAGE",
+              "proofUrl": "https://discord.com/channels/119665192110915584/1584642150010720430/1584707553118396528"
+            },
+            {
+              "rank": 3,
+              "player": "sk84uhlivin",
+              "rta": 4179,
+              "igt": 2985,
+              "proof": "VIDEO",
+              "proofUrl": "https://youtu.be/Cln0zkQEvZw"
+            },
+            {
+              "rank": 4,
+              "player": "JaggerG",
+              "rta": 4564,
+              "igt": 2956,
+              "proof": "VIDEO",
+              "proofUrl": "https://youtu.be/IZawzmvONa4"
+            },
+            {
+              "rank": 5,
+              "player": "Ketsa",
+              "rta": 5382,
+              "igt": 4136,
+              "proof": "IMAGE",
+              "proofUrl": "https://discord.com/channels/119665192110915584/1584642150010720430/1585119278733066374"
+            },
+            {
+              "rank": 6,
+              "player": "YoungSkywalker",
+              "rta": 5769,
+              "igt": 3654,
+              "proof": "VIDEO",
+              "proofUrl": "https://youtu.be/KqOmaFBrLls"
+            }
+          ],
+          "tier": "advanced"
+        }
+      ]
     }
   ]
 }
